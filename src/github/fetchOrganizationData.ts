@@ -209,20 +209,20 @@ async function mapWithConcurrency<TInput, TResult>(
   }
 
   const results: TResult[] = new Array(items.length);
-  let nextIndex = 0;
+  const iterator = items.entries();
 
-  const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
-    while (true) {
-      const currentIndex = nextIndex;
-      if (currentIndex >= items.length) {
-        return;
-      }
-
-      nextIndex += 1;
-      results[currentIndex] = await mapper(items[currentIndex]!, currentIndex);
+  async function runWorker(): Promise<void> {
+    const nextItem = iterator.next();
+    if (nextItem.done) {
+      return;
     }
-  });
 
+    const [index, item] = nextItem.value;
+    results[index] = await mapper(item, index);
+    return runWorker();
+  }
+
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, runWorker);
   await Promise.all(workers);
   return results;
 }

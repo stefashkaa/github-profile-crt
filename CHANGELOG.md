@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project follows [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-03
+
+### Changed
+
+#### Build and dependencies
+
+- Updated pnpm from 12.3.4 to 12.25.1.
+- Updated `dotenv` to 18.0.10.
+- Updated build tooling.
+- Updated quality tooling and type definitions.
+- Regenerated the distributed GitHub Action bundle with the dependency updates and minor refactoring.
+
+### Fixed
+
+#### Optimization and quality
+
+- Resolved the `await`-inside-loop finding in SVG generation by writing files concurrently while preserving theme and mode order in the results.
+- Resolved the `await`-inside-loop finding in organization worker scheduling while preserving repository order and the concurrency limit.
+
+### Security
+
+#### Production dependencies
+
+- Updated transitive `source-map-js` from 1.2.1 to 1.3.0 to address a high-severity denial-of-service vulnerability.
+
 ## [1.1.0] - 2026-09-12
 
 ### Added

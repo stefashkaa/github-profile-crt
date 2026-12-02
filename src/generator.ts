@@ -65,40 +65,40 @@ export async function generateCrtContributionSvgs(config: RuntimeConfig): Promis
     insights = userInsights;
   }
 
-  const files: GeneratedThemeFile[] = [];
+  const files = await Promise.all(
+    config.themes.flatMap((resolvedTheme) => {
+      const variants: Array<{ mode: ThemeMode; themeConfig: ThemeableConfig }> = [
+        { mode: 'dark', themeConfig: resolvedTheme.dark }
+      ];
 
-  for (const resolvedTheme of config.themes) {
-    const variants: Array<{ mode: ThemeMode; themeConfig: ThemeableConfig }> = [
-      { mode: 'dark', themeConfig: resolvedTheme.dark }
-    ];
+      if (resolvedTheme.light) {
+        variants.push({ mode: 'light', themeConfig: resolvedTheme.light });
+      }
 
-    if (resolvedTheme.light) {
-      variants.push({ mode: 'light', themeConfig: resolvedTheme.light });
-    }
+      return variants.map(async ({ mode, themeConfig }): Promise<GeneratedThemeFile> => {
+        const rawSvg = renderCrtContributionSvg({
+          username: config.username,
+          themeConfig,
+          calendar,
+          insights,
+          visual: config.visual
+        });
 
-    for (const { mode, themeConfig } of variants) {
-      const rawSvg = renderCrtContributionSvg({
-        username: config.username,
-        themeConfig,
-        calendar,
-        insights,
-        visual: config.visual
+        const finalSvg = config.minifySvg ? optimizeGeneratedSvg(rawSvg, { multipass: true }) : rawSvg;
+
+        const outputPath = path.join(config.outputDirectory, outputFileNameForTheme(resolvedTheme.id, mode));
+        await fs.writeFile(outputPath, finalSvg, 'utf8');
+
+        return {
+          themeId: resolvedTheme.id,
+          mode,
+          outputPath,
+          sizeBeforeOptimization: Buffer.byteLength(rawSvg, 'utf8'),
+          finalSize: Buffer.byteLength(finalSvg, 'utf8')
+        };
       });
-
-      const finalSvg = config.minifySvg ? optimizeGeneratedSvg(rawSvg, { multipass: true }) : rawSvg;
-
-      const outputPath = path.join(config.outputDirectory, outputFileNameForTheme(resolvedTheme.id, mode));
-      await fs.writeFile(outputPath, finalSvg, 'utf8');
-
-      files.push({
-        themeId: resolvedTheme.id,
-        mode,
-        outputPath,
-        sizeBeforeOptimization: Buffer.byteLength(rawSvg, 'utf8'),
-        finalSize: Buffer.byteLength(finalSvg, 'utf8')
-      });
-    }
-  }
+    })
+  );
 
   return {
     outputDirectory: config.outputDirectory,
