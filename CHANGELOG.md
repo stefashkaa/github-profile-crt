@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project follows [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - Unreleased
+
+### Fixed
+
+#### Optimization and quality
+
+- Removed shared `neon`/`rainbow` duplication in theme definitions preserving independent palettes and animation differences.
+
 ## [1.2.0] - 2026-12-03
 
 ### Changed
