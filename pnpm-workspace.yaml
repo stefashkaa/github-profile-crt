@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: true
+
+overrides:
+  # SVGO and css-select require v7. Selector security fixes start in 8.1.0.
+  css-what@7: ^8.1.0
