@@ -5,13 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project follows [Semantic Versioning](https://semver.org/).
 
-## [1.3.0] - Unreleased
+## [1.3.0] - 2026-12-12
+
+### Changed
+
+#### Build and dependencies
+
+- Updated pnpm from 12.25.1 to 12.29.0.
+- Updated Vite to 8.4.2.
+
+#### Documentation
+
+- Updated the troubleshooting example from `actions/checkout@v5` to `actions/checkout@v7`.
 
 ### Fixed
 
 #### Optimization and quality
 
 - Removed shared `neon`/`rainbow` duplication in theme definitions preserving independent palettes and animation differences.
+
+### Security
+
+#### Production dependencies
+
+- Added a pnpm override to update `css-what` from 7.0.0 to 8.1.0, fixing three moderate-severity vulnerabilities in CSS selector parsing and serialization.
 
 ## [1.2.0] - 2026-12-03
 
