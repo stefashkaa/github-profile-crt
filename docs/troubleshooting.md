@@ -45,7 +45,7 @@ Make sure that:
 Add a checkout step:
 
 ```yml
-- uses: actions/checkout@v5
+- uses: actions/checkout@v7
 ```
 
 This action can clone the repository in some cases, but `actions/checkout` is the most predictable fix.
